@@ -1005,7 +1005,7 @@ async function explicarDuck(L, q) {
   aviso(copiou ? "Print copiado! No DuckDuckGo, é só colar com Ctrl+V." : cabe ? "Prompt enviado ao DuckDuckGo. (Não consegui copiar o print.)" : "Prompt copiado! Cole no chat do DuckDuckGo.");
 }
 
-function renomearLista(id) {
+async function renomearLista(id) {
   const l = listas.find((x) => x.id === id); if (!l) return;
   const nome = ((await uiPrompt("Renomear arquivo", l.nome, { ok: "Salvar", msg: "Digite o novo nome do arquivo." })) || "").trim();
   if (!nome || nome === l.nome) return;
