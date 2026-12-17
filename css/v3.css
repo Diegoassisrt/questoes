@@ -173,3 +173,43 @@ dialog h3{margin:0 0 12px;font-size:19px}
   .hoje{padding:20px!important;border-radius:22px!important}
 }
 
+/* ---------- 9. Correções Desktop / Mobile (sem alterar o design) ---------- */
+
+/* Esconde a barra mobile (#navV2) no desktop */
+@media (min-width: 768px) {
+  #navV2 {
+    display: none !important;
+  }
+}
+
+/* Corrige os ícones SVG da barra mobile para traço fino (sem preenchimento preto) */
+#navV2 svg {
+  width: 20px;
+  height: 20px;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Evita que o menu lateral corte ou sobreponha os itens inferiores (Tempo / Eu) */
+#side {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#menu .mi {
+  flex-shrink: 0;
+}
+
+/* Garante que o conteúdo principal não fique espremido no desktop quando #rpanel está ativo */
+@media (min-width: 1024px) {
+  #app.v2-rp-on .conteudo {
+    min-width: 0;
+    width: auto;
+  }
+  #secInicio, #secInicio .hoje, .hm-stats, .ei-card {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
