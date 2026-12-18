@@ -1,0 +1,90 @@
+/* v4.css — correções (carregar DEPOIS de v3.css). Só CSS: não mexe em JS, Drive ou Firebase. */
+
+/* ---------- 1. Questões no celular: botão Corrigir e botão de voltar ---------- */
+/* v2.css escondia #qFab no celular com !important; agora ele aparece quando há questões marcadas (classe .on, controlada pelo app.js) */
+@media (max-width:767px){
+  #qFab{display:none!important}
+  #qFab.on{display:inline-flex!important;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:60;
+    padding:13px 20px;border:0;border-radius:999px;color:#fff;font:600 14px var(--sans);
+    background:linear-gradient(135deg,var(--deep),var(--deep-2));box-shadow:0 14px 28px -10px rgba(109,61,242,.8)}
+  #qFab .qcn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:rgba(255,255,255,.22);font-size:12px}
+  /* cabeçalho sempre visível, com botão "Voltar" */
+  #dlgQuestoes .qtop{position:sticky;top:0;z-index:20;background:#fff}
+  #dlgQuestoes #qFechar{display:inline-flex!important;align-items:center;gap:6px;flex:none;width:auto;height:40px;padding:0 14px;border-radius:999px;
+    border:1px solid var(--line-2);background:#fff;color:var(--head);font:600 13px var(--sans)}
+  #dlgQuestoes #qFechar svg{display:none}
+  #dlgQuestoes #qFechar::before{content:"‹";font-size:22px;line-height:1;margin-top:-2px}
+  #dlgQuestoes #qFechar::after{content:"Voltar"}
+  #dlgQuestoes .qtit{min-width:0}
+  #dlgQuestoes .qtit b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+
+/* ---------- 2. Lista de apostilas: sem retângulo em volta do nome ---------- */
+#app .apcard .apnome,#app .apcard .apmat{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:6px 2px!important;outline:0}
+#app .apcard .apnome:focus,#app .apcard .apmat:focus{border:0!important;box-shadow:0 1px 0 var(--g)!important}
+
+/* ---------- 3. Menu recolhido (desktop) ---------- */
+@media (min-width:1024px){
+  #app{transition:grid-template-columns .28s var(--ez)}
+  #app.col:not([hidden]){grid-template-columns:84px minmax(0,1fr)}
+  #app.col.v2-rp-on:not([hidden]){grid-template-columns:84px minmax(0,1fr) 308px}
+  #side{overflow-x:hidden}
+  #app.col #side{padding:22px 10px 16px;align-items:center}
+  #app.col #menu{align-self:stretch}
+  #app.col #menu::before{display:none}
+  #app.col .sbrand{padding:2px 0 18px;justify-content:center}
+  #app.col .mi{justify-content:center;gap:0;padding:12px 0}
+  #app.col .mi.on::before{left:-10px}
+  #app.col .mi .dot{top:3px;right:12px}
+  #app.col .sfoot{align-self:stretch}
+  #app.col #colapsar,#app.col .v2-cfg{justify-content:center;gap:0;padding:12px 0}
+  #app.col .v2-cfg .lb,#app.col #colapsar .lb{display:none}
+  #app.col #colapsar svg{transform:rotate(180deg)}
+}
+
+/* ---------- 4. Início (Hoje): painel enxuto ---------- */
+/* sem "Enviar apostila" no topo e sem o bloco de atalhos (já estão no menu) */
+.hm-head .ei-cta,.hm-head .ei-right,.hm-qa{display:none!important}
+/* lápis da meta: some o círculo preto; fica discreto, translúcido */
+#app .hoje .meta-ed{display:inline-grid!important;place-items:center;width:30px!important;height:30px!important;padding:0!important;margin-left:10px;
+  border:1px solid rgba(255,255,255,.4)!important;border-radius:50%!important;background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important;vertical-align:middle}
+#app .hoje .meta-ed:hover{background:rgba(255,255,255,.3)!important}
+#app .hoje .meta-ed svg{width:14px;height:14px;stroke:currentColor}
+/* ajuda a ver tudo: sem brilhos soltos atrás do conteúdo */
+.hoje::before,.hoje::after{opacity:.12}
+
+/* ---------- 5. Painel lateral do perfil (direita) sempre visível a partir de 768px ---------- */
+@media (min-width:768px) and (max-width:1023px){
+  #app.v2-rp-on:not([hidden]){display:flex!important}
+  #app.v2-rp-on #rpanel{display:flex!important;flex-direction:column;gap:12px;flex:0 0 250px;width:250px;position:sticky;top:0;height:100vh;align-self:flex-start;overflow:auto;padding:18px 14px;background:#fff;border-left:1px solid var(--line)}
+}
+@media (min-width:1024px){
+  #app.v2-rp-on:not([hidden]) #rpanel{display:flex!important}
+}
+
+/* ---------- 6. Aba Tempo de estudo ---------- */
+/* a lista de matérias fica por cima do gráfico */
+.tm-timer{position:relative;z-index:6}
+.tms{position:relative}
+.tms-menu{z-index:50}
+/* botão e janela do tempo manual */
+/* botão ao lado de "Janela flutuante", no mesmo estilo (pílula com contorno roxo claro) */
+.tm-manual{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;border:1px solid var(--g-line);background:#fff;color:var(--g);font:600 12.5px var(--sans);cursor:pointer;vertical-align:middle}
+.tm-manual::before{content:"+";font-size:15px;line-height:1;font-weight:700}
+@media (hover:hover) and (pointer:fine){.tm-manual:hover{background:var(--g-bg);border-color:var(--g-line);color:var(--g)}}
+dialog.tmman{width:min(94vw,440px)}
+.tmman-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tmman-form label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;font-weight:600;color:var(--mut)}
+.tmman-form input,.tmman-form select{width:100%;margin:0}
+.tmman-full{grid-column:1/-1}
+.tmman-hm span{display:flex;align-items:center;gap:6px}
+.tmman-hm i{font-style:normal;font-size:.82rem;color:var(--mut)}
+.tmman-hm input{min-width:0;padding-left:10px;padding-right:6px}
+.tmman-tit{margin:18px 0 6px;font-size:.82rem;font-weight:700;color:var(--mut)}
+.tmman-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:170px;overflow:auto}
+.tmman-lista li{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font-size:.86rem}
+.tmman-lista .tm-ln{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmman-lista .tm-lt{color:var(--mut);font-variant-numeric:tabular-nums}
+.tmman-lista .tms-dot{flex:none;width:10px;height:10px;border-radius:50%}
+.tmman-lista .tm-del{flex:none;width:28px;height:28px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--mut)}
+.tmman-lista .tm-del svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
